@@ -53,3 +53,14 @@ export const userUpdatePassword = async (token, { password }) => {
         body: JSON.stringify({ password }),
     });
 };
+
+export const userLogout = async (token) => {
+    return await fetch(`${import.meta.env.VITE_API_PATH}/api/users/logout`, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            Authorization: token,
+        },
+    });
+};
