@@ -9,6 +9,8 @@ import UserProfile from "./components/User/UserProfile";
 import UserLogout from "./components/User/UserLogout";
 import CreateContact from "./components/Contact/CreateContact";
 import ContactList from "./components/Contact/ContactList";
+import ContactEdit from "./components/Contact/ContactEdit";
+import ContactDetail from "./components/Contact/ContactDetai";
 
 createRoot(document.getElementById("root")).render(
     <StrictMode>
@@ -16,17 +18,25 @@ createRoot(document.getElementById("root")).render(
             <Routes>
                 <Route element={<Layout />}>
                     <Route path="/register" element={<UserRegister />} />
-                    <Route path="/login" element={<UserLogin />} />
+                    <Route path="/" element={<UserLogin />} />
                 </Route>
 
+                {/*  /dashboard */}
                 <Route path="/dashboard" element={<DashboardLayout />}>
                     <Route path="users">
                         <Route path="profile" element={<UserProfile />} />
                         <Route path="logout" element={<UserLogout />} />
                     </Route>
 
+                    {/* /dashboard/contacts */}
                     <Route path="contacts">
                         <Route index element={<ContactList />} />
+
+                        {/* /dashboard/contacts/:id */}
+                        <Route path=":id">
+                            <Route index element={<ContactDetail />} />
+                            <Route path="edit" element={<ContactEdit />} />
+                        </Route>
                         <Route path="create" element={<CreateContact />} />
                     </Route>
                 </Route>

@@ -14,3 +14,18 @@ export const alertError = async (message) => {
         text: message,
     });
 };
+
+export const alertConfirm = async (message) => {
+    const isConfirmed = Swal.fire({
+        icon: "warning",
+        title: "Are you sure?",
+        text: message,
+        showCancelButton: true,
+        confirmButtonText: "Yes",
+        confirmButtonColor: "#d33",
+        cancelButtonColor: "#3085d6",
+        cancelButtonText: "No",
+    });
+
+    return isConfirmed;
+};

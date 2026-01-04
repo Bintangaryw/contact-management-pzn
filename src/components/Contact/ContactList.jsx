@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { useEffectOnce, useLocalStorage } from "react-use";
-import { getContacts } from "../../lib/api/ContactApi";
-import { alertError } from "../../lib/alert";
+import { deleteContact, getContacts } from "../../lib/api/ContactApi";
+import { alertConfirm, alertError, alertSuccess } from "../../lib/alert";
 
 export default function ContactList() {
     const [name, setName] = useState("");
@@ -81,6 +81,23 @@ export default function ContactList() {
     async function handlePageChange(newPage) {
         setPage(newPage);
         setReload(!reload);
+    }
+
+    async function handleDeleteContact(id) {
+        const { isConfirmed } = await alertConfirm("Are you sure?");
+        if (isConfirmed) {
+            const response = await deleteContact(token, id);
+            const responseBody = response.json();
+
+            if (response.status === 200) {
+                await alertSuccess("Contact deleted.");
+                setReload(!reload);
+            } else {
+                alertError(responseBody.errors);
+            }
+        } else {
+            return;
+        }
     }
 
     useEffect(() => {
@@ -195,7 +212,7 @@ export default function ContactList() {
                 {contacts.map((contact) => (
                     <div key={contact.id} className="bg-gray-800 bg-opacity-80 rounded-xl shadow-custom border border-gray-700 overflow-hidden card-hover animate-fade-in">
                         <div className="p-6">
-                            <Link to={`/dashboard/contact/detail/${contact.id}`} className="block cursor-pointer hover:bg-gray-700 rounded-lg transition-all duration-200 p-3">
+                            <Link to={`/dashboard/contacts/${contact.id}`} className="block cursor-pointer hover:bg-gray-700 rounded-lg transition-all duration-200 p-3">
                                 <div className="flex items-center mb-3">
                                     <div className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center mr-3 shadow-md">
                                         <i className="fas fa-user text-white" />
@@ -229,12 +246,15 @@ export default function ContactList() {
                             </Link>
                             <div className="mt-4 flex justify-end space-x-3">
                                 <Link
-                                    to={`/dashboard/contacts/edit/${contact.id}`}
+                                    to={`/dashboard/contacts/${contact.id}/edit`}
                                     className="px-4 py-2 bg-gradient text-white rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-800 transition-all duration-200 font-medium shadow-md flex items-center"
                                 >
                                     <i className="fas fa-edit mr-2" /> Edit
                                 </Link>
-                                <button className="px-4 py-2 bg-gradient-to-r from-red-600 to-red-500 text-white rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-800 transition-all duration-200 font-medium shadow-md flex items-center">
+                                <button
+                                    onClick={() => handleDeleteContact(contact.id)}
+                                    className="px-4 py-2 bg-gradient-to-r from-red-600 to-red-500 text-white rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-gray-800 transition-all duration-200 font-medium shadow-md flex items-center"
+                                >
                                     <i className="fas fa-trash-alt mr-2" /> Delete
                                 </button>
                             </div>
