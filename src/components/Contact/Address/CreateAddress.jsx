@@ -10,7 +10,6 @@ export default function CreateAddress() {
     const { id } = useParams();
 
     const [contact, setContact] = useState("");
-
     const [street, setStreet] = useState("");
     const [city, setCity] = useState("");
     const [province, setProvince] = useState("");
