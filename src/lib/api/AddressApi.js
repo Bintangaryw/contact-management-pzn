@@ -40,3 +40,14 @@ export const updateAddress = async (token, id, addressId, { street, city, provin
         body: JSON.stringify({ street, city, province, country, postal_code }),
     });
 };
+
+export const deleteAddress = async (token, contactId, addressId) => {
+    return await fetch(`${import.meta.env.VITE_API_PATH}/api/contacts/${contactId}/addresses/${addressId}`, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            Authorization: token,
+        },
+    });
+};
