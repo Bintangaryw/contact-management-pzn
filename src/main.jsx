@@ -12,6 +12,7 @@ import ContactList from "./components/Contact/ContactList";
 import ContactEdit from "./components/Contact/ContactEdit";
 import ContactDetail from "./components/Contact/ContactDetai";
 import CreateAddress from "./components/Contact/Address/CreateAddress";
+import EditAddress from "./components/Contact/Address/EditAddress";
 
 createRoot(document.getElementById("root")).render(
     <StrictMode>
@@ -22,29 +23,34 @@ createRoot(document.getElementById("root")).render(
                     <Route path="/" element={<UserLogin />} />
                 </Route>
 
-                {/*  /dashboard */}
+                {/*  /dashboard/... */}
                 <Route path="/dashboard" element={<DashboardLayout />}>
-                    {/* /dashboard/users */}
+                    {/* /dashboard/users/... */}
                     <Route path="users">
                         <Route path="profile" element={<UserProfile />} />
                         <Route path="logout" element={<UserLogout />} />
                     </Route>
 
-                    {/* /dashboard/contacts */}
+                    {/* /dashboard/contacts/... */}
                     <Route path="contacts">
                         <Route index element={<ContactList />} />
+                        <Route path="create" element={<CreateContact />} />
 
-                        {/* /dashboard/contacts/:id */}
+                        {/* /dashboard/contacts/:id/... */}
                         <Route path=":id">
                             <Route index element={<ContactDetail />} />
                             <Route path="edit" element={<ContactEdit />} />
 
-                            {/* /dashboard/contact/:id/address */}
+                            {/* /dashboard/contact/:id/address/... */}
                             <Route path="address">
                                 <Route path="create" element={<CreateAddress />} />
+
+                                {/* /dashboard/contact/:id/address/:addressId/... */}
+                                <Route path=":addressId">
+                                    <Route path="edit" element={<EditAddress />} />
+                                </Route>
                             </Route>
                         </Route>
-                        <Route path="create" element={<CreateContact />} />
                     </Route>
                 </Route>
             </Routes>

@@ -18,3 +18,25 @@ export const getAllAddresses = async (token, id) => {
         },
     });
 };
+
+export const getAddressDetail = async (token, id, addressId) => {
+    return await fetch(`${import.meta.env.VITE_API_PATH}/api/contacts/${id}/addresses/${addressId}`, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: token,
+        },
+    });
+};
+
+export const updateAddress = async (token, id, addressId, { street, city, province, country, postal_code }) => {
+    return await fetch(`${import.meta.env.VITE_API_PATH}/api/contacts/${id}/addresses/${addressId}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+            Authorization: token,
+        },
+        body: JSON.stringify({ street, city, province, country, postal_code }),
+    });
+};
